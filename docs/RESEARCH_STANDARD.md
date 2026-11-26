@@ -53,7 +53,6 @@ Keep each supported variant explicit; unknown builds use no silent offset fallba
 For each tool/component: purpose, source URL, pinned revision/version, reused code/findings, independent verification, license and build/configuration instructions.
 Keep undocumented binaries out of the required toolchain.
 
-
 ## Format record template
 
 ```text

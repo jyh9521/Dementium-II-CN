@@ -1,6 +1,7 @@
-> 当前HEAD BOB方案已更正：使用原生48行表与独立只读显示字符串，见[固定容量修复](HEAD_BOB_RUNTIME_FIX.md)。下文早期索引48及旧产物身份只作为适配过程记录；当前安装器身份以assets/releases/v1.1.2.json为准。
-
 # Native build 26152271 (game 1.0.3 / patch v1.1.2)
+
+> [!NOTE]
+> 当前 HEAD BOB 方案已更正：使用原生 48 行表与独立只读显示字符串，见 [固定容量修复](HEAD_BOB_RUNTIME_FIX.md)。下文早期索引 48 及旧产物身份只作为适配过程记录；当前安装器身份以 `assets/releases/v1.1.2.json` 为准。
 
 ## Shipped identity and preserved update
 
@@ -40,15 +41,15 @@ The new `.data` zero-fill ends at `0xa6da20`, and `.pdata` begins at `0xa6e000`.
 
 ### F1 and native pointer-to-ImGui transfer
 
-The F1 branch moves into another basic block. The original current/previous-state operands use R14B/R15B instead of CL/SIL, and the native unlock branch skips eight bytes instead of four. The production patch changes only the validated branch opcode, keeping its original displacement and surrounding official code.
+The F1 branch moves into another basic block. The original current/previous-state operands use `R14B`/`R15B` instead of `CL`/`SIL`, and the native unlock branch skips eight bytes instead of four. The production patch changes only the validated branch opcode, keeping its original displacement and surrounding official code.
 
-The native input-to-ImGui transfer now uses RSI/R14 instead of R8/RSI. Replay fixtures explicitly provide those current registers; the production code is not rewritten to resemble the old compiler allocation.
+The native input-to-ImGui transfer now uses `RSI`/`R14` instead of `R8`/`RSI`. Replay fixtures explicitly provide those current registers; the production code is not rewritten to resemble the old compiler allocation.
 
 ### Controller packets and input-global regression
 
 Game 1.0.3 copies native controller packets to the stack before normalization. The connection consumer is now `0x31e019: cmp byte ptr [rdx],0`; the source packet loads at `0x31df43` / `0x31df4a` are individually guarded. The reader checks the actual source connection byte at `0xa36560`; four actual raw stick-word pointers enter the shipped normalization instructions at `0x31e06c`.
 
-A provisional adjacent-global shift was rejected by the real native key-callback replay: KEY_INPUT is `0xa31ab8`, not `0xa31ac8`, and VK_HELD is `0xa35db0`, not `0xa35d70`. New provenance guards bind both actual native consumers before hook generation. Focus-release and key-repeat tests then exercise the same source-bound state. Synthetic state written to the wrong guessed location is not accepted as native evidence.
+A provisional adjacent-global shift was rejected by the real native key-callback replay: `KEY_INPUT` is `0xa31ab8`, not `0xa31ac8`, and `VK_HELD` is `0xa35db0`, not `0xa35d70`. New provenance guards bind both actual native consumers before hook generation. Focus-release and key-repeat tests then exercise the same source-bound state. Synthetic state written to the wrong guessed location is not accepted as native evidence.
 
 ## Context-specific wording and exact slots
 
@@ -76,7 +77,3 @@ The negative suite checks unknown profile/address rejection, complete source-has
 - Nonempty rendering sentinel: `FIELD_CARD glyphs=41 flag_at_renderer=[1] sentinel_preserved=True`.
 - `build/update-26152271/native-guards-final.log`: all 5 negative guard tests pass, exit `0`.
 - Option replay: `OPTION_CONTEXT {"head_bob":["普通","轻微","关"],"minimap":["关","半透明","不透明"]} result=PASS`, exit `0`.
-
-### Completed run
-
-`build/update-26152271/native-tests-final.log`: `Ran 38 tests in 127.224s`, `OK`, exit 0. `native-guards-final.log`: 5 tests, `OK`, exit 0. The renderer boundary reports `FIELD_CARD glyphs=41 flag_at_renderer=[1] sentinel_preserved=True`. Final production EXE identity remains `36a578418ce15e282f05a72ceb0bdea1df5360f5232dec06bd29b61bf6eefc72`.

@@ -1,18 +1,18 @@
 # Dementium-II-CN 维护入口
 
-本仓库按可复用、多语言本地化工程维护。先读 [README](README.md) 和 [规范迁移记录](docs/MIGRATION.md)，确认当前版本、事实来源与本次任务。
+本仓库按可复用、多语言本地化工程维护。请先阅读 [README](README.md) 和 [规范迁移记录](docs/MIGRATION.md)，确认当前版本、事实来源与本次任务。
 
 ## 按任务读取
 
-| 任务 | 必读 |
-|---|---|
-| 工程/新语言/输入身份 | [主规范](docs/LOCALIZATION_STANDARD.md) |
-| 翻译/回填/校对 | [项目翻译说明](TRANSLATING.md)、[工作流](docs/TRANSLATION_STANDARD.md)、[数据合同](docs/DATA_CONTRACT.md)、[中文风格](locales/zh-CN/STYLE.md) |
-| 字体/图片/字幕 | [资源规范](docs/ASSET_LOCALIZATION.md)及项目对应研究记录 |
-| 格式/补丁/运行时 | [技术事实](TECHNICAL.md)、[格式](docs/FILE_FORMATS.md)、[研究规范](docs/RESEARCH_STANDARD.md)、[陷阱](docs/PITFALLS.md) |
-| 构建/安装/恢复 | [实际构建](BUILDING.md)、[构建规范](docs/BUILD_STANDARD.md)、[安装规范](docs/INSTALLATION_STANDARD.md) |
-| 验收/发布/问题修复 | [验收](docs/ACCEPTANCE.md)、[问题生命周期](docs/ISSUE_STANDARD.md)、[当前问题](docs/KNOWN_ISSUES.md)、[许可](LICENSING.md) |
-| README/其他文档 | [README规范与可复用提示词](docs/README_STANDARD.md)、受影响文档的事实来源 |
+| 任务 | 必读文档 |
+| --- | --- |
+| 工程 / 新语言 / 输入身份 | [主规范](docs/LOCALIZATION_STANDARD.md) |
+| 翻译 / 回填 / 校对 | [项目翻译说明](TRANSLATING.md)、[工作流](docs/TRANSLATION_STANDARD.md)、[数据合同](docs/DATA_CONTRACT.md)、[中文风格](locales/zh-CN/STYLE.md) |
+| 字体 / 图片 / 字幕 | [资源规范](docs/ASSET_LOCALIZATION.md) 及项目对应研究记录 |
+| 格式 / 补丁 / 运行时 | [技术事实](TECHNICAL.md)、[格式](docs/FILE_FORMATS.md)、[研究规范](docs/RESEARCH_STANDARD.md)、[陷阱](docs/PITFALLS.md) |
+| 构建 / 安装 / 恢复 | [实际构建](BUILDING.md)、[构建规范](docs/BUILD_STANDARD.md)、[安装规范](docs/INSTALLATION_STANDARD.md) |
+| 验收 / 发布 / 问题修复 | [验收](docs/ACCEPTANCE.md)、[问题生命周期](docs/ISSUE_STANDARD.md)、[当前问题](docs/KNOWN_ISSUES.md)、[许可](LICENSING.md) |
+| README / 其他文档 | [README 规范与可复用提示词](docs/README_STANDARD.md)、受影响文档的事实来源 |
 
 ## 执行与完成
 
